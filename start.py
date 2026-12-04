@@ -7,6 +7,7 @@ import sys
 
 SCENES = [
     ("eye", "eye.py", "Close-up eye with dynamic gaze diving into a ringed cosmic horizon"),
+    ("sleigh", "sleigh.py", "2027 midnight sleigh and reindeer in cyan-blue particles and falling snow"),
     ("samurai", "samurai.py", "Crimson lunar ronin breaking into 15,000 particles with drawn katana"),
     ("thread", "thread.py", "Pearl-silver hands reaching across darkness with a crimson thread"),
     ("ataturk", "ataturk.py", "Engraved portrait of Mustafa Kemal Ataturk under crescent and star"),

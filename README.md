@@ -1,12 +1,13 @@
 # particle-art
 
-A collection of 14 procedural particle animations written in Python using NumPy, OpenCV, Pillow, and Pygments. Each scene coalesces from thousands of independent particles, transitions through 3D spatial dynamics, and exports both standalone clips and vertical 9:16 code-reel renders.
+A collection of 15 procedural particle animations written in Python using NumPy, OpenCV, Pillow, and Pygments. Each scene coalesces from thousands of independent particles, transitions through 3D spatial dynamics, and exports both standalone clips and vertical 9:16 code-reel renders.
 
 ## Scenes
 
 | Scene | Description | Preview |
 |---|---|---|
 | [eye](scenes/eye) | Engraved eye with dynamic gaze diving through the pupil into a ringed space horizon | ![eye](scenes/eye/docs/preview.png) |
+| [sleigh](scenes/sleigh) | 2027 midnight sleigh and reindeer in ice-cyan particles with flowing stardust and snow | ![sleigh](scenes/sleigh/docs/preview.png) |
 | [samurai](scenes/samurai) | Lone ronin beneath a crimson lunar eclipse with katana draw and edge glints | ![samurai](scenes/samurai/docs/preview.png) |
 | [thread](scenes/thread) | Reaching engraved silver hands linked by a glowing crimson thread | ![thread](scenes/thread/docs/preview.png) |
 | [ataturk](scenes/ataturk) | Crimson and pearl-white engraving of Mustafa Kemal Ataturk under crescent and star | ![ataturk](scenes/ataturk/docs/preview.png) |
