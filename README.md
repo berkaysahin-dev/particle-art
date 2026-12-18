@@ -1,11 +1,12 @@
 # particle-art
 
-A collection of 15 procedural particle animations written in Python using NumPy, OpenCV, Pillow, and Pygments. Each scene coalesces from thousands of independent particles, transitions through 3D spatial dynamics, and exports both standalone clips and vertical 9:16 code-reel renders.
+A collection of 16 procedural particle animations written in Python using NumPy, OpenCV, Pillow, and Pygments. Each scene coalesces from thousands of independent particles, transitions through 3D spatial dynamics, and exports both standalone clips and vertical 9:16 code-reel renders.
 
 ## Scenes
 
 | Scene | Description | Preview |
 |---|---|---|
+| [stairway](scenes/stairway) | Floating spiral staircase and lone astronaut facing a continuously spinning wormhole vortex | ![stairway](scenes/stairway/docs/preview.png) |
 | [eye](scenes/eye) | Engraved eye with dynamic gaze diving through the pupil into a ringed space horizon | ![eye](scenes/eye/docs/preview.png) |
 | [sleigh](scenes/sleigh) | 2027 midnight sleigh and reindeer in ice-cyan particles with flowing stardust and snow | ![sleigh](scenes/sleigh/docs/preview.png) |
 | [samurai](scenes/samurai) | Lone ronin beneath a crimson lunar eclipse with katana draw and edge glints | ![samurai](scenes/samurai/docs/preview.png) |
