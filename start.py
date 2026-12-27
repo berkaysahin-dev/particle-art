@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 SCENES = [
+    ("bouquet", "bouquet.py", "3D ASCII pink rose bouquet with emerald leaves, satin ribbon bow, and hanging gift tag"),
     ("snowglobe", "snowglobe.py", "3D rotating Christmas snow globe with illuminated cabin, pines, gifts, and snow"),
     ("stairway", "stairway.py", "Floating spiral staircase and astronaut facing a spinning wormhole vortex"),
     ("eye", "eye.py", "Close-up eye with dynamic gaze diving into a ringed cosmic horizon"),
