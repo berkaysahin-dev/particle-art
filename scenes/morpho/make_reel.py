@@ -147,7 +147,7 @@ def main():
     ], stdin=subprocess.PIPE)
 
     scene = mod.MorphoScene()
-    stage_idx = {int(1.0 * mod.FPS): 0, int(5.2 * mod.FPS): 1, int(9.2 * mod.FPS): 2, int(13.6 * mod.FPS): 3}
+    stage_idx = {int(0.3 * mod.FPS): 0, int(2.8 * mod.FPS): 1, int(8.2 * mod.FPS): 2, int(13.6 * mod.FPS): 3}
     stage_frames = [None] * 4
     preview_idx = int(13.6 * mod.FPS)
     video_snap_idx = int(13.6 * mod.FPS)

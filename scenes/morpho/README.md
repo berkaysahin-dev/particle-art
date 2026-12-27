@@ -1,6 +1,6 @@
 # morpho
 
-3D raytraced ASCII bioluminescent Morpho butterfly animation in Python, NumPy, OpenCV, and Pillow. Intersects 47,088 continuous rays per frame against aeroelastically flexed 3D wings and a slender capsule-traced body and antennae, featuring thin-film structural iridescence, radiating dark velvet venation, pearl-white marginal spots, and swirling 3D wingtip stardust vortices.
+3D raytraced ASCII bioluminescent Morpho butterfly & glowing hearts animation in Python, NumPy, OpenCV, and Pillow. Opens cleanly centered on the full butterfly unfolding its aeroelastically flexed 3D wings with thin-film sapphire-cyan-violet iridescence, radiating dark velvet venation, luminous pearl marginal spots, swirling 3D wingtip stardust vortices, and orbiting 3D micro-ASCII glowing hearts that gather into a constellation halo for the finale.
 
 Customizable config variables at the top of `morpho.py`: `WING_THEME` (`"morpho"`, `"monarch"`, `"sakura"`), `OPENING_TEXT`, `CLOSING_TEXT`, and `WINGBEAT_HZ`.
 

@@ -6,7 +6,7 @@ import subprocess
 import sys
 
 SCENES = [
-    ("morpho", "morpho.py", "3D raytraced ASCII bioluminescent Morpho butterfly with thin-film iridescence and stardust vortices"),
+    ("morpho", "morpho.py", "3D raytraced ASCII Morpho butterfly with thin-film iridescence and orbiting glowing hearts"),
     ("snowglobe", "snowglobe.py", "3D rotating Christmas snow globe with illuminated cabin, pines, gifts, and snow"),
     ("stairway", "stairway.py", "Floating spiral staircase and astronaut facing a spinning wormhole vortex"),
     ("eye", "eye.py", "Close-up eye with dynamic gaze diving into a ringed cosmic horizon"),
