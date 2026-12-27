@@ -27,7 +27,7 @@ WINGBEAT_HZ  = 0.44                                  # Hypnotic slow-motion 3D w
 WIDTH  = 1080
 HEIGHT = 1920
 FPS    = 60
-DURATION = 15.0
+DURATION = 12.0
 TOTAL_FRAMES = int(FPS * DURATION)
 
 TOP_H = 1308                       # Exact 68% upper stage (divisible by CELL_H = 6)
@@ -509,31 +509,29 @@ class MorphoScene:
         self.glow2 = np.zeros((H, W, 3), dtype=np.float32)
 
     def wing_flap_angle(self, t):
-        """Instant dramatic wing-unfold hook at t=0..1.6s -> hypnotic slow-motion 3D beats -> majestic wide hero hover."""
-        # Frame 0 starts gracefully folded at +1.05 rad (full butterfly centered!) and sweeps open into full wingspan by t=1.6s!
-        unfold = ease_out(t / 1.65)
-        settle = ease((t - 11.2) / 3.2)
-        ph = 2.0 * np.pi * WINGBEAT_HZ * max(0.0, t - 1.35)
+        """Instant dramatic wing-unfold hook at t=0..1.5s -> dynamic 3D beats -> majestic wide hero hover."""
+        unfold = ease_out(t / 1.55)
+        settle = ease((t - 8.2) / 3.0)
+        ph = 2.0 * np.pi * WINGBEAT_HZ * max(0.0, t - 1.25)
         beat = 0.22 + 0.44 * np.sin(ph) - 0.08 * np.sin(2.0 * ph)
         finale_breathe = 0.14 + 0.11 * np.sin(t * 1.35)
         start_open = 1.02 * (1.0 - unfold) + 0.12 * unfold
-        active = ease((t - 1.35) / 1.1)
+        active = ease((t - 1.25) / 1.0)
         flap = start_open * (1.0 - active) + beat * active
         return float(flap * (1.0 - settle) + finale_breathe * settle)
 
     def butterfly_pose(self, t):
-        """Viral 100%-centered choreography: ZERO cropped frames! Opens full-butterfly awakening -> 3D orbital flight -> heart-halo finale."""
-        intro = ease_out(t / 1.8)
-        orbit = ease((t - 1.8) / 2.2)
-        settle = ease((t - 11.0) / 3.4)
+        """Tight 12s viral choreography: centered full-butterfly awakening -> brisk 3D orbital flight -> heart-halo finale."""
+        intro = ease_out(t / 1.6)
+        orbit = ease((t - 1.6) / 1.8)
+        settle = ease((t - 8.0) / 3.0)
 
-        # Always keep the FULL butterfly proudly centered in the frame from frame 0 to 900!
-        # Dramatic slight push-back during initial wing unfold (3.08 -> 3.55), then graceful 3D orbital arc
-        orbit_ang = 0.36 * np.sin((t - 1.6) * 0.48) * orbit * (1.0 - 0.62 * settle) + 0.14 * settle
-        cam_r = (3.12 * (1.0 - intro) + 3.58 * intro) + 0.16 * np.sin(t * 0.42) * orbit + 0.28 * settle
+        # Always keep the FULL butterfly proudly centered in the frame from frame 0 to 720!
+        orbit_ang = 0.36 * np.sin((t - 1.4) * 0.56) * orbit * (1.0 - 0.62 * settle) + 0.14 * settle
+        cam_r = (3.12 * (1.0 - intro) + 3.58 * intro) + 0.16 * np.sin(t * 0.48) * orbit + 0.28 * settle
         cam_x = cam_r * np.sin(orbit_ang)
         cam_z = cam_r * np.cos(orbit_ang)
-        cam_y = -0.34 - 0.16 * intro + 0.22 * np.cos(t * 0.38) * orbit * (1.0 - 0.6 * settle)
+        cam_y = -0.34 - 0.16 * intro + 0.22 * np.cos(t * 0.44) * orbit * (1.0 - 0.6 * settle)
         cam_pos = np.array([cam_x, cam_y, cam_z], dtype=np.float32)
 
         # Always aimed cleanly at the butterfly's heart/thorax center!
@@ -541,14 +539,13 @@ class MorphoScene:
 
         flap = self.wing_flap_angle(t)
         bob_y = -0.085 * np.sin(flap * 1.65) * orbit + 0.05 * np.sin(t * 1.1)
-        b_pitch = np.deg2rad(-24.0 + 7.5 * np.sin(t * 0.62) * orbit * (1.0 - 0.55 * settle))
-        b_yaw   = np.deg2rad(14.0 * np.sin(t * 0.46) * orbit * (1.0 - 0.55 * settle) - 8.0 * settle)
-        b_roll  = np.deg2rad(9.5 * np.cos(t * 0.50) * orbit * (1.0 - 0.65 * settle) + 3.5 * settle)
+        b_pitch = np.deg2rad(-24.0 + 7.5 * np.sin(t * 0.72) * orbit * (1.0 - 0.55 * settle))
+        b_yaw   = np.deg2rad(14.0 * np.sin(t * 0.54) * orbit * (1.0 - 0.55 * settle) - 8.0 * settle)
+        b_roll  = np.deg2rad(9.5 * np.cos(t * 0.58) * orbit * (1.0 - 0.65 * settle) + 3.5 * settle)
         R_body = rot_xyz(b_pitch, b_yaw, b_roll)
-        b_pos = np.array([0.04 * np.sin(t * 0.52) * orbit * (1.0 - 0.65 * settle), bob_y, 0.0], dtype=np.float32)
+        b_pos = np.array([0.04 * np.sin(t * 0.58) * orbit * (1.0 - 0.65 * settle), bob_y, 0.0], dtype=np.float32)
 
         focal = 1.68
-        # Radial bioluminescent energy pulse wave sweeping outward along the wings on each downstroke
         pulse_wave = float(((t * WINGBEAT_HZ) % 1.0) * 1.35)
         return cam_pos, cam_tgt, focal, R_body, b_pos, flap, orbit, settle, pulse_wave
 
@@ -644,7 +641,7 @@ class MorphoScene:
         fy = ((self.h_y0 + t * self.h_vy + 2.15) % 4.30) - 2.15
 
         # Smoothly gather into a breathtaking glowing heart-constellation halo around the butterfly in the finale!
-        halo_u = ease((t - 10.0) / 3.6) * 0.78
+        halo_u = ease((t - 7.0) / 3.2) * 0.78
         wx = fx * (1.0 - halo_u) + (self.h_const_pos[:, 0] + 0.08 * np.sin(t * 1.4 + self.h_ph)) * halo_u
         wy = fy * (1.0 - halo_u) + (self.h_const_pos[:, 1] + 0.08 * np.cos(t * 1.2 + self.h_ph)) * halo_u
         wz = fz * (1.0 - halo_u) + self.h_const_pos[:, 2] * halo_u
@@ -836,11 +833,11 @@ class MorphoScene:
         cv2.addWeighted(canvas, 1.0, self.glow2, 0.26, 0.0, dst=canvas)
 
         # Crisp poetic opening & closing captions
-        open_a = ease((t - 1.0) / 1.0) * (1.0 - ease((t - 6.8) / 1.1))
+        open_a = ease((t - 0.8) / 0.9) * (1.0 - ease((t - 5.2) / 1.0))
         if open_a > 0.005:
             canvas += self.cap_open * open_a
 
-        close_a = ease((t - 10.2) / 1.4)
+        close_a = ease((t - 7.5) / 1.3)
         if close_a > 0.005:
             canvas += self.cap_close * close_a
 

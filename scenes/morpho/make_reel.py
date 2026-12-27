@@ -102,10 +102,10 @@ def build_fade_mask():
 
 
 def scroll_y_for(t, start_y, end_y):
-    """Hold cleanly on the Easy Config block for 1.8s, then glide smoothly downward through the 3D raytracer."""
-    if t <= 1.8:
+    """Hold cleanly on the Easy Config block for 1.5s, then glide smoothly downward through the 3D raytracer."""
+    if t <= 1.5:
         return float(start_y)
-    u = float(np.clip((t - 1.8) / (mod.DURATION - 2.2), 0.0, 1.0))
+    u = float(np.clip((t - 1.5) / (mod.DURATION - 1.9), 0.0, 1.0))
     e = u * u * (3.0 - 2.0 * u)
     return start_y + (end_y - start_y) * e
 
@@ -147,10 +147,10 @@ def main():
     ], stdin=subprocess.PIPE)
 
     scene = mod.MorphoScene()
-    stage_idx = {int(0.3 * mod.FPS): 0, int(2.8 * mod.FPS): 1, int(8.2 * mod.FPS): 2, int(13.6 * mod.FPS): 3}
+    stage_idx = {int(0.3 * mod.FPS): 0, int(2.4 * mod.FPS): 1, int(6.2 * mod.FPS): 2, int(10.8 * mod.FPS): 3}
     stage_frames = [None] * 4
-    preview_idx = int(13.6 * mod.FPS)
-    video_snap_idx = int(13.6 * mod.FPS)
+    preview_idx = int(10.8 * mod.FPS)
+    video_snap_idx = int(10.8 * mod.FPS)
 
     for i in range(mod.TOTAL_FRAMES):
         t = i / mod.FPS
