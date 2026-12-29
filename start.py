@@ -6,6 +6,7 @@ import subprocess
 import sys
 
 SCENES = [
+    ("skywhale", "skywhale.py", "Constellation humpback whale gliding above a floating island with stardust ribbons and bubbles"),
     ("boatman", "boatman.py", "Ferryman rowing across a glowing Milky Way waterfall beneath a ringed crescent moon"),
     ("morpho", "morpho.py", "3D raytraced ASCII Morpho butterfly with thin-film iridescence and orbiting glowing hearts"),
     ("snowglobe", "snowglobe.py", "3D rotating Christmas snow globe with illuminated cabin, pines, gifts, and snow"),
