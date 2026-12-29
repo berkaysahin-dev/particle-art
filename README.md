@@ -1,11 +1,12 @@
 # particle-art
 
-A collection of 18 procedural particle animations written in Python using NumPy, OpenCV, Pillow, and Pygments. Each scene coalesces from thousands of independent particles, transitions through 3D spatial dynamics, and exports both standalone clips and vertical 9:16 code-reel renders.
+A collection of 19 procedural particle animations written in Python using NumPy, OpenCV, Pillow, and Pygments. Each scene coalesces from thousands of independent particles, transitions through 3D spatial dynamics, and exports both standalone clips and vertical 9:16 code-reel renders.
 
 ## Scenes
 
 | Scene | Description | Preview |
 |---|---|---|
+| [boatman](scenes/boatman) | Ferryman drifting along a glowing star river cascading into a cosmic waterfall beneath a ringed crescent moon | ![boatman](scenes/boatman/docs/preview.png) |
 | [morpho](scenes/morpho) | 3D raytraced ASCII bioluminescent Morpho butterfly surrounded by orbiting glowing hearts and stardust | ![morpho](scenes/morpho/docs/preview.png) |
 | [snowglobe](scenes/snowglobe) | 3D rotating Christmas snow globe with glowing Alpine cabin, emerald pines, gifts, and ribbons | ![snowglobe](scenes/snowglobe/docs/preview.png) |
 | [stairway](scenes/stairway) | Floating spiral staircase and lone astronaut facing a continuously spinning wormhole vortex | ![stairway](scenes/stairway/docs/preview.png) |
