@@ -8,6 +8,15 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+def _load_font(path, size, family='mono'):
+    import sys as _sys, pathlib as _pl
+    _root = str(_pl.Path(__file__).resolve().parents[2])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    from font_utils import load_font
+    return load_font(path, size, family)
+
 from pygments import lex
 from pygments.lexers import PythonLexer
 from pygments.token import Token
@@ -132,7 +141,7 @@ def color_for(tok):
 
 
 def render_code(src):
-    font = ImageFont.truetype(FONT, FS)
+    font = _load_font(FONT, FS, 'mono')
     lines = src.splitlines()
     gutter = 48
     img = Image.new("RGB", (CARD_W, len(lines) * LH + 40), CARD_BG)
@@ -163,7 +172,7 @@ def stage_label(t):
 
 
 def tab_bar(label):
-    mono = ImageFont.truetype(FONT, 13)
+    mono = _load_font(FONT, 13, 'mono')
     bar = Image.new("RGB", (CARD_W, TAB_H), (26, 20, 22))
     d = ImageDraw.Draw(bar)
     d.rectangle([0, 0, 148, TAB_H], fill=CARD_BG)
@@ -178,7 +187,7 @@ def tab_bar(label):
 def top_banner(logo):
     img = Image.new("RGB", (RW, 60), (0, 0, 0))
     d = ImageDraw.Draw(img)
-    mono = ImageFont.truetype(FONT, 16)
+    mono = _load_font(FONT, 16, 'mono')
     txt = "thread.py   |   15,000 particles   |   60 FPS"
     tw = int(d.textlength(txt, font=mono))
     total_w = LOGO + 18 + tw

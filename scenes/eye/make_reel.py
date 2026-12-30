@@ -9,6 +9,15 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+def _load_font(path, size, family='mono'):
+    import sys as _sys, pathlib as _pl
+    _root = str(_pl.Path(__file__).resolve().parents[2])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    from font_utils import load_font
+    return load_font(path, size, family)
+
 from pygments import lex
 from pygments.lexers import PythonLexer
 from pygments.token import Token
@@ -135,7 +144,7 @@ def color_for(tok):
 
 def render_code_snapshot(src):
     """Static syntax-highlighted code snapshot anchored on the core animation logic."""
-    font = ImageFont.truetype(FONT, FS)
+    font = _load_font(FONT, FS, 'mono')
     lines = src.splitlines()
     # Start right from EyeHorizon / frame() snippet so it reads cleanly like an editor screenshot
     start_idx = 0
@@ -167,7 +176,7 @@ def render_code_snapshot(src):
 
 
 def tab_bar():
-    mono = ImageFont.truetype(FONT, 13)
+    mono = _load_font(FONT, 13, 'mono')
     bar = Image.new("RGB", (CARD_W, TAB_H), (22, 23, 29))
     d = ImageDraw.Draw(bar)
     d.rectangle([0, 0, 140, TAB_H], fill=CARD_BG)

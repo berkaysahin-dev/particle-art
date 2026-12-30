@@ -8,6 +8,15 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+def _load_font(path, size, family='mono'):
+    import sys as _sys, pathlib as _pl
+    _root = str(_pl.Path(__file__).resolve().parents[2])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    from font_utils import load_font
+    return load_font(path, size, family)
+
 from pygments import lex
 from pygments.lexers import PythonLexer
 from pygments.token import Token
@@ -131,7 +140,7 @@ def color_for(tok):
 
 
 def render_code(src):
-    font = ImageFont.truetype(FONT, FS)
+    font = _load_font(FONT, FS, 'mono')
     lines = src.splitlines()
     gutter = 40
     img = Image.new("RGB", (CODE_W, len(lines) * LH + 40), EDITOR_BG)
@@ -152,7 +161,7 @@ def render_code(src):
 
 
 def editor_chrome():
-    font = ImageFont.truetype(FONT, 13)
+    font = _load_font(FONT, 13, 'mono')
     bar = Image.new("RGB", (CODE_W, TAB_H), (37, 37, 38))
     d = ImageDraw.Draw(bar)
     d.rectangle([0, 0, 140, TAB_H], fill=EDITOR_BG)

@@ -8,6 +8,15 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+def _load_font(path, size, family='mono'):
+    import sys as _sys, pathlib as _pl
+    _root = str(_pl.Path(__file__).resolve().parents[2])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    from font_utils import load_font
+    return load_font(path, size, family)
+
 from pygments import lex
 from pygments.lexers import PythonLexer
 from pygments.token import Token
@@ -62,14 +71,14 @@ def save_img(path, bgr, quality=92):
 def render_header():
     img = Image.new("RGB", (RW, 36), (0, 0, 0))
     d = ImageDraw.Draw(img)
-    f = ImageFont.truetype(FONT_MONO, 21)
+    f = _load_font(FONT_MONO, 21, 'mono')
     d.text((52, 6), "morpho.py", font=f, fill=(214, 222, 236))
     return np.array(img, dtype=np.uint8)[:, :, ::-1].copy()
 
 
 def render_code_sheet(src):
     """Pre-render the full syntax-highlighted source file into a crisp BGR strip."""
-    font = ImageFont.truetype(FONT_MONO, FS)
+    font = _load_font(FONT_MONO, FS, 'mono')
     lines = src.splitlines()
     sheet_h = (len(lines) + 8) * LH + 60
     img = Image.new("RGB", (CODE_W, sheet_h), (0, 0, 0))

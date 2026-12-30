@@ -8,6 +8,15 @@ import sys
 import cv2
 import numpy as np
 from PIL import Image, ImageDraw, ImageFont
+
+def _load_font(path, size, family='mono'):
+    import sys as _sys, pathlib as _pl
+    _root = str(_pl.Path(__file__).resolve().parents[2])
+    if _root not in _sys.path:
+        _sys.path.insert(0, _root)
+    from font_utils import load_font
+    return load_font(path, size, family)
+
 from pygments import lex
 from pygments.lexers import PythonLexer
 from pygments.token import Token
@@ -136,7 +145,7 @@ def color_for(tok):
 
 
 def render_code(src):
-    font = ImageFont.truetype(FONT, FS)
+    font = _load_font(FONT, FS, 'mono')
     lines = src.splitlines()
     gutter = 48
     img = Image.new("RGB", (CMD_W, len(lines) * LH + 40), CMD_BG)
@@ -158,9 +167,9 @@ def render_code(src):
 
 def cmd_chrome():
     """Windows Command Prompt title bar + pinned launch header."""
-    ui = ImageFont.truetype(UI_FONT, 13)
-    mono = ImageFont.truetype(FONT, 14)
-    small = ImageFont.truetype(FONT, 11)
+    ui = _load_font(UI_FONT, 13, 'sans')
+    mono = _load_font(FONT, 14, 'mono')
+    small = _load_font(FONT, 11, 'mono')
     img = Image.new("RGB", (CMD_W, BAR_H + HDR_H), CMD_BG)
     d = ImageDraw.Draw(img)
 
